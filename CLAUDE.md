@@ -22,7 +22,9 @@ There is no test framework configured.
 
 - React 19 + Vite 7, plain JavaScript (JSX, no TypeScript), ES modules.
 - Entry: `index.html` → `src/main.jsx` (renders `<App />` in `StrictMode`) → `src/App.jsx`.
-- The entire app lives in a single component, `src/App.jsx`: transaction list state (seeded with hardcoded sample data), add-transaction form state, filter state (type/category), derived totals (income/expenses/balance), and all markup. No persistence — data resets on reload.
+- `src/App.jsx` owns all state: the transaction list (seeded with hardcoded sample data), add-transaction form state, and filter state (type/category). It renders the form and table itself and passes `transactions` down to child components. No persistence — data resets on reload.
+- `src/Summary.jsx` derives and displays the income/expenses/balance totals from the `transactions` prop.
+- `src/formatCurrency.js` holds the shared USD formatter; keep non-component helpers in separate files so `react-refresh/only-export-components` stays happy.
 - Styling is plain CSS: `src/index.css` (global) and `src/App.css` (app classes such as `.summary-card`, `.income-amount`, `.expense-amount`).
 - Transaction shape: `{ id, description, amount: number, type: "income" | "expense", category, date: "YYYY-MM-DD" }`. Categories are a hardcoded array in `App.jsx`.
 

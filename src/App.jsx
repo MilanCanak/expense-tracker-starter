@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import './App.css'
-
-const currencyFormatter = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
-const formatCurrency = (value) => currencyFormatter.format(value);
+import Summary from './Summary'
+import { formatCurrency } from './formatCurrency'
 
 function App() {
   const [transactions, setTransactions] = useState([
@@ -24,16 +23,6 @@ function App() {
   const [filterCategory, setFilterCategory] = useState("all");
 
   const categories = ["food", "housing", "utilities", "transport", "entertainment", "salary", "other"];
-
-  const totalIncome = transactions
-    .filter(t => t.type === "income")
-    .reduce((sum, t) => sum + t.amount, 0);
-
-  const totalExpenses = transactions
-    .filter(t => t.type === "expense")
-    .reduce((sum, t) => sum + t.amount, 0);
-
-  const balance = totalIncome - totalExpenses;
 
   let filteredTransactions = transactions;
   if (filterType !== "all") {
@@ -70,20 +59,7 @@ function App() {
       <h1>Finance Tracker</h1>
       <p className="subtitle">Track your income and expenses</p>
 
-      <div className="summary">
-        <div className="summary-card">
-          <h3>Income</h3>
-          <p className="income-amount">{formatCurrency(totalIncome)}</p>
-        </div>
-        <div className="summary-card">
-          <h3>Expenses</h3>
-          <p className="expense-amount">{formatCurrency(totalExpenses)}</p>
-        </div>
-        <div className="summary-card">
-          <h3>Balance</h3>
-          <p className="balance-amount">{formatCurrency(balance)}</p>
-        </div>
-      </div>
+      <Summary transactions={transactions} />
 
       <div className="add-transaction">
         <h2>Add Transaction</h2>
