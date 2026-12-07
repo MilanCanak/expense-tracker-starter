@@ -24,12 +24,7 @@ There is no test framework configured.
 - Entry: `index.html` → `src/main.jsx` (renders `<App />` in `StrictMode`) → `src/App.jsx`.
 - The entire app lives in a single component, `src/App.jsx`: transaction list state (seeded with hardcoded sample data), add-transaction form state, filter state (type/category), derived totals (income/expenses/balance), and all markup. No persistence — data resets on reload.
 - Styling is plain CSS: `src/index.css` (global) and `src/App.css` (app classes such as `.summary-card`, `.income-amount`, `.expense-amount`).
-- Transaction shape: `{ id, description, amount, type: "income" | "expense", category, date: "YYYY-MM-DD" }`. Categories are a hardcoded array in `App.jsx`.
-
-## Known quirks
-
-- `amount` is stored as a **string** (both in seed data and from the form input), so the `reduce` totals perform string concatenation rather than numeric addition.
-- Seed data contains inconsistencies (e.g. "Freelance Work" is typed `expense` with category `salary`).
+- Transaction shape: `{ id, description, amount: number, type: "income" | "expense", category, date: "YYYY-MM-DD" }`. Categories are a hardcoded array in `App.jsx`.
 
 ## Lint notes
 
