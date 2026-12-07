@@ -22,11 +22,19 @@ There is no test framework configured.
 
 - React 19 + Vite 7, plain JavaScript (JSX, no TypeScript), ES modules.
 - Entry: `index.html` → `src/main.jsx` (renders `<App />` in `StrictMode`) → `src/App.jsx`.
-- `src/App.jsx` owns all state: the transaction list (seeded with hardcoded sample data), add-transaction form state, and filter state (type/category). It renders the form and table itself and passes `transactions` down to child components. No persistence — data resets on reload.
+- `src/App.jsx` owns the `transactions` list (seeded with hardcoded sample data) and composes the children; it is the only place transactions are mutated (`addTransaction`, `deleteTransaction`). No persistence — data resets on reload.
 - `src/Summary.jsx` derives and displays the income/expenses/balance totals from the `transactions` prop.
-- `src/formatCurrency.js` holds the shared USD formatter; keep non-component helpers in separate files so `react-refresh/only-export-components` stays happy.
+- `src/TransactionForm.jsx` owns its own input state, validates/normalizes the amount, and hands a complete transaction to `onAdd`.
+- `src/TransactionList.jsx` owns the type/category filter state and renders the filtered table.
+- `src/formatCurrency.js` (USD formatter) and `src/categories.js` (category list) are shared helpers; keep non-component helpers in separate files so `react-refresh/only-export-components` stays happy.
 - Styling is plain CSS: `src/index.css` (global) and `src/App.css` (app classes such as `.summary-card`, `.income-amount`, `.expense-amount`).
-- Transaction shape: `{ id, description, amount: number, type: "income" | "expense", category, date: "YYYY-MM-DD" }`. Categories are a hardcoded array in `App.jsx`.
+- Transaction shape: `{ id, description, amount: number, type: "income" | "expense", category, date: "YYYY-MM-DD" }`. Categories come from `src/categories.js`.
+
+## Conventions
+
+- One component per file in `src/`, default-exported, file named after the component (`TransactionList.jsx`). Imports omit the extension.
+- Keep state in the lowest component that needs it; only lift it to `App` when siblings share it. Children never mutate `transactions` directly — they receive data via props and report changes through callbacks (`onAdd`).
+- Amounts are always numbers in state; render them only through `formatCurrency`.
 
 ## Lint notes
 
